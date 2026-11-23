@@ -29,6 +29,27 @@
                 | {{ $post->created_at->format('j F Y') }}
             </p>
 
+            @auth
+    @php
+        $isSaved = auth()->user()->bookmarks()
+            ->where('bookmarkable_type', \App\Models\Post::class)
+            ->where('bookmarkable_id', $post->id)
+            ->exists();
+    @endphp
+
+    <form action="{{ route('bookmarks.toggle') }}" method="POST" class="mt-4">
+        @csrf
+        <input type="hidden" name="type" value="post">
+        <input type="hidden" name="id" value="{{ $post->id }}">
+
+        <button type="submit"
+            class="rounded-lg border px-4 py-2 text-sm font-medium transition
+            {{ $isSaved ? 'bg-green-50 border-green-200 text-green-700' : 'border-indigo-200 text-indigo-600 hover:bg-indigo-50' }}">
+            {{ $isSaved ? '✓ Tersimpan' : '🔖 Simpan Artikel' }}
+        </button>
+    </form>
+@endauth
+
             <div class="mt-4 text-gray-700 leading-relaxed space-y-4">
                 {!! $post['body'] !!}
             </div>

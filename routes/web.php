@@ -22,6 +22,7 @@ use App\Http\Controllers\LoungeController;
 use App\Http\Controllers\LoungeCommentController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ContentBadgeController;
+use App\Http\Controllers\BookmarkController;
 
 
 /*
@@ -102,6 +103,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/posts', [DashboardController::class, 'posts']);
 
     Route::get('/dashboard/audiobooks', [DashboardController::class, 'audiobook']);
+
+    // Bookmarks
+    Route::post('/bookmarks/toggle', [BookmarkController::class, 'toggle'])
+        ->name('bookmarks.toggle');
 
     Route::get('/dashboard/save', [DashboardController::class, 'save']);
 

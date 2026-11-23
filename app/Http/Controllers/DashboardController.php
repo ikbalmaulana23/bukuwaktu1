@@ -135,10 +135,30 @@ class DashboardController extends Controller
         return view('dashboard.indexaudiobook', compact('audiobooks'));
     }
 
+
     public function save()
     {
-        return view('dashboard.save');
+        $bookmarks = auth()->user()
+            ->bookmarks()
+            ->with('bookmarkable')
+            ->latest()
+            ->get();
+
+        $posts = $bookmarks
+            ->where('bookmarkable_type', \App\Models\Post::class)
+            ->pluck('bookmarkable');
+
+        $audiobooks = $bookmarks
+            ->where('bookmarkable_type', \App\Models\Audiobook::class)
+            ->pluck('bookmarkable');
+
+        return view('dashboard.save', compact(
+            'bookmarks',
+            'posts',
+            'audiobooks'
+        ));
     }
+
 
     public function baru()
     {

@@ -84,4 +84,8 @@ class Audiobook extends Model
             ->where('badge_type', 'editors_choice')
             ->delete();
     }
+    public function bookmarks()
+    {
+        return $this->morphMany(Bookmark::class, 'bookmarkable');
+    }
 }

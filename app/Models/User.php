@@ -87,7 +87,7 @@ class User extends Authenticatable
     }
 
     // Bookmark
-    public function bookmarks(): HasMany
+    public function bookmarks()
     {
         return $this->hasMany(Bookmark::class);
     }

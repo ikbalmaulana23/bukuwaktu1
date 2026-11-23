@@ -3,19 +3,20 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Bookmark extends Model
 {
-    use HasFactory;
-
     protected $fillable = [
-        'favorite_book_image',
-        'favorite_book_title',
-        'favorite_book_rate',
-        'favorite_book_description',
         'user_id',
+        'bookmarkable_id',
+        'bookmarkable_type',
     ];
+
+    public function bookmarkable(): MorphTo
+    {
+        return $this->morphTo();
+    }
 
     public function user()
     {

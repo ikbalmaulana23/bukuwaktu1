@@ -55,6 +55,26 @@
                 {{ $audiobook->title }}
             </h1>
 
+            @auth
+    @php
+        $isSaved = auth()->user()->bookmarks()
+            ->where('bookmarkable_type', \App\Models\Audiobook::class)
+            ->where('bookmarkable_id', $audiobook->id)
+            ->exists();
+    @endphp
+
+    <form action="{{ route('bookmarks.toggle') }}" method="POST" class="mb-6">
+        @csrf
+        <input type="hidden" name="type" value="audiobook">
+        <input type="hidden" name="id" value="{{ $audiobook->id }}">
+
+        <button type="submit"
+            class="rounded-lg border px-4 py-2 text-sm font-medium transition
+            {{ $isSaved ? 'bg-green-50 border-green-200 text-green-700' : 'border-blue-200 text-blue-600 hover:bg-blue-50' }}">
+            {{ $isSaved ? '✓ Tersimpan' : '🔖 Simpan Audiobook' }}
+        </button>
+    </form>
+@endauth
             {{-- Narrator Information --}}
             <div class="mb-10 flex items-center gap-3">
 
