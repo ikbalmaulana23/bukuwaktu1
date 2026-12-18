@@ -50,7 +50,7 @@
     </form>
 @endauth
 
-            <div class="mt-4 text-gray-700 leading-relaxed space-y-4">
+            <div class="mt-4 text-gray-700 leading-relaxed space-y-4 book-content text-xl">
                 {!! $post['body'] !!}
             </div>
         </div>

@@ -23,7 +23,7 @@
                         dan dapatkan perspektif baru untuk kehidupan sehari-hari.
                     </p>
 
-                    <a href="#reading"
+                    <a href="/posts"
                        class="mt-7 inline-flex items-center gap-3 rounded-lg bg-yellow-400 px-7 py-3.5 text-sm font-semibold text-red-950 shadow-lg transition duration-300 hover:translate-x-1 hover:bg-yellow-500 sm:px-8 sm:py-4">
                         Mulai menjelajah
                         <i class="fas fa-arrow-right text-sm"></i>
