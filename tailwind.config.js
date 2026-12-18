@@ -7,7 +7,6 @@ export default {
         "./vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php",
         "./storage/framework/views/*.php",
         "./resources/views/**/*.blade.php",
-        ,
     ],
 
     theme: {
@@ -19,7 +18,7 @@ export default {
                 270: "270deg",
             },
             colors: {
-                pastelYellow: "#FFF9C4", // Warna pastel kuning
+                pastelYellow: "#FFF9C4",
                 pink: "#F1817B",
             },
             keyframes: {
@@ -37,14 +36,8 @@ export default {
                     "100%": { opacity: "0" },
                 },
                 highlight: {
-                    "0%": {
-                        opacity: "0",
-                        width: "0%",
-                    },
-                    "100%": {
-                        opacity: "1",
-                        width: "100%",
-                    },
+                    "0%": { opacity: "0", width: "0%" },
+                    "100%": { opacity: "1", width: "100%" },
                 },
             },
         },
